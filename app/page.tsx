@@ -1,69 +1,82 @@
-import Image from "next/image";
+import Link from "next/link";
+import ClassCard from "@/components/classes/ClassCard";
+import PageIntro from "@/components/layout/PageIntro";
+import ScheduleTable from "@/components/schedule/ScheduleTable";
+import { classes, weeklySchedule } from "@/lib/studio-data";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <section className="home-hero">
+        <div className="home-hero-copy">
+          <p className="eyebrow">A little space to come back to yourself</p>
+          <h1>Find your flow.<br />Come back to you.</h1>
+          <p className="hero-description">
+            A welcoming neighborhood studio for movement, breath, and a softer
+            kind of strength.
           </p>
+          <div className="button-row">
+            <Link className="button button-dark" href="/schedule">Find your class <span aria-hidden="true">↗</span></Link>
+            <Link className="text-link" href="/about">Get to know us <span aria-hidden="true">→</span></Link>
+          </div>
+          <div className="hero-note">
+            <span className="note-sparkle" aria-hidden="true">✳</span>
+            <span>All bodies, all beginnings, always welcome.</span>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="home-hero-art" role="img" aria-label="A calm, sunlit yoga studio">
+          <div className="hero-art-caption"><span>Move with intention</span><span>✳</span></div>
         </div>
-      </main>
-    </div>
+        <div className="hero-side-note" aria-hidden="true">BREATHE IN · LET GO</div>
+      </section>
+
+      <section className="section section-intro">
+        <div className="section-heading">
+          <p className="eyebrow">A practice for real life</p>
+          <h2>Make room for <em>feeling good.</em></h2>
+        </div>
+        <div className="intro-copy">
+          <p>
+            At Ripple, movement isn’t about getting it perfect. It’s about
+            finding a little more ease, one breath and one class at a time.
+          </p>
+          <Link className="text-link" href="/about">A studio with heart <span aria-hidden="true">→</span></Link>
+        </div>
+      </section>
+
+      <section className="section section-tinted">
+        <PageIntro
+          eyebrow="Find your way in"
+          title={<>A class for <em>every kind of day.</em></>}
+          description="Some days call for a steady stretch. Some call for a little more fire. Follow what feels right."
+          linkHref="/classes"
+          linkLabel="Explore all classes"
+          compact
+        />
+        <div className="card-grid class-grid">
+          {classes.slice(0, 3).map((classItem) => (
+            <ClassCard key={classItem.id} classItem={classItem} />
+          ))}
+        </div>
+      </section>
+
+      <section className="section home-schedule">
+        <div className="section-heading schedule-heading">
+          <p className="eyebrow">Find your moment</p>
+          <h2>A little time, <em>just for you.</em></h2>
+          <p className="section-description">A peek at what’s on this week. There’s always a place for you in the room.</p>
+          <Link className="text-link" href="/schedule">See the full timetable <span aria-hidden="true">→</span></Link>
+        </div>
+        <ScheduleTable entries={weeklySchedule.slice(0, 4)} compact />
+      </section>
+
+      <section className="closing-cta">
+        <span className="closing-flower" aria-hidden="true">✳</span>
+        <p className="eyebrow">Your mat is waiting</p>
+        <h2>Start wherever <em>you are.</em></h2>
+        <p>Come as you are. We’ll take it from here, together.</p>
+        <Link className="button button-light" href="/pricing">Find your first class <span aria-hidden="true">↗</span></Link>
+      </section>
+    </>
   );
 }
