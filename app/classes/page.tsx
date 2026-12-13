@@ -13,7 +13,7 @@ export default function ClassesPage() {
       <section className="section section-tinted">
         <div className="class-page-note">
           <span className="note-sparkle" aria-hidden="true">✳</span>
-          <p>New to the studio? Every class welcomes beginners. Tell your teacher it’s your first time and we’ll help you feel at home.</p>
+          <p>New to the studio? Tell your teacher it’s your first time and we’ll help you find a class and pace that feel right.</p>
         </div>
         <div className="card-grid class-grid class-page-grid">
           {classes.map((classItem) => (

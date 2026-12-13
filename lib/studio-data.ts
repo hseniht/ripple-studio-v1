@@ -1,10 +1,12 @@
+export type ClassLevel = "Beginner" | "Intermediate" | "Advanced";
+
 export type StudioClass = {
   id: number;
   name: string;
   duration: number;
   description: string;
   category: string;
-  level: string;
+  level: ClassLevel;
   art: string;
 };
 
@@ -26,7 +28,7 @@ export type ScheduleEntry = {
   time: string;
   className: string;
   teacher: string;
-  level: string;
+  level: ClassLevel;
   color: string;
 };
 
@@ -37,7 +39,7 @@ export const classes: StudioClass[] = [
     duration: 60,
     description: "A gentle, grounding flow to reconnect breath and movement.",
     category: "Yoga",
-    level: "All levels",
+    level: "Beginner",
     art: "class-art-slow",
   },
   {
@@ -46,7 +48,7 @@ export const classes: StudioClass[] = [
     duration: 50,
     description: "Build deep, steady strength with thoughtful, low-impact movement.",
     category: "Pilates",
-    level: "All levels",
+    level: "Intermediate",
     art: "class-art-pilates",
   },
   {
@@ -55,7 +57,7 @@ export const classes: StudioClass[] = [
     duration: 60,
     description: "Find balance and space through classic postures and mindful breath.",
     category: "Yoga",
-    level: "Beginner friendly",
+    level: "Beginner",
     art: "class-art-hatha",
   },
   {
@@ -64,7 +66,7 @@ export const classes: StudioClass[] = [
     duration: 45,
     description: "A bright, energizing practice to meet the morning with intention.",
     category: "Yoga",
-    level: "Some experience",
+    level: "Intermediate",
     art: "class-art-rise",
   },
 ];
@@ -104,17 +106,17 @@ export const pricingPlans: PricingPlan[] = [
 ];
 
 export const weeklySchedule: ScheduleEntry[] = [
-  { id: 1, day: "Monday", time: "7:30 am", className: "Rise & Flow", teacher: "Maya", level: "All levels", color: "sage" },
-  { id: 2, day: "Monday", time: "6:00 pm", className: "Mat Pilates", teacher: "Jordan", level: "All levels", color: "clay" },
-  { id: 3, day: "Tuesday", time: "9:00 am", className: "Slow Flow", teacher: "Maya", level: "Gentle", color: "lavender" },
-  { id: 4, day: "Tuesday", time: "5:30 pm", className: "Hatha Yoga", teacher: "Avery", level: "All levels", color: "sand" },
-  { id: 5, day: "Wednesday", time: "7:30 am", className: "Mat Pilates", teacher: "Jordan", level: "All levels", color: "clay" },
-  { id: 6, day: "Wednesday", time: "6:00 pm", className: "Slow Flow", teacher: "Maya", level: "Gentle", color: "lavender" },
-  { id: 7, day: "Thursday", time: "9:00 am", className: "Hatha Yoga", teacher: "Avery", level: "All levels", color: "sand" },
-  { id: 8, day: "Thursday", time: "5:30 pm", className: "Rise & Flow", teacher: "Maya", level: "All levels", color: "sage" },
-  { id: 9, day: "Friday", time: "8:00 am", className: "Slow Flow", teacher: "Maya", level: "Gentle", color: "lavender" },
-  { id: 10, day: "Friday", time: "5:00 pm", className: "Mat Pilates", teacher: "Jordan", level: "All levels", color: "clay" },
-  { id: 11, day: "Saturday", time: "9:30 am", className: "Hatha Yoga", teacher: "Avery", level: "All levels", color: "sand" },
-  { id: 12, day: "Saturday", time: "11:00 am", className: "Slow Flow", teacher: "Maya", level: "Gentle", color: "lavender" },
-  { id: 13, day: "Sunday", time: "10:00 am", className: "Rise & Flow", teacher: "Maya", level: "All levels", color: "sage" },
+  { id: 1, day: "Monday", time: "7:30 am", className: "Rise & Flow", teacher: "Maya", level: "Intermediate", color: "sage" },
+  { id: 2, day: "Monday", time: "6:00 pm", className: "Mat Pilates", teacher: "Jordan", level: "Intermediate", color: "clay" },
+  { id: 3, day: "Tuesday", time: "9:00 am", className: "Slow Flow", teacher: "Maya", level: "Beginner", color: "lavender" },
+  { id: 4, day: "Tuesday", time: "5:30 pm", className: "Hatha Yoga", teacher: "Avery", level: "Beginner", color: "sand" },
+  { id: 5, day: "Wednesday", time: "7:30 am", className: "Mat Pilates", teacher: "Jordan", level: "Intermediate", color: "clay" },
+  { id: 6, day: "Wednesday", time: "6:00 pm", className: "Slow Flow", teacher: "Maya", level: "Beginner", color: "lavender" },
+  { id: 7, day: "Thursday", time: "9:00 am", className: "Hatha Yoga", teacher: "Avery", level: "Beginner", color: "sand" },
+  { id: 8, day: "Thursday", time: "5:30 pm", className: "Rise & Flow", teacher: "Maya", level: "Intermediate", color: "sage" },
+  { id: 9, day: "Friday", time: "8:00 am", className: "Slow Flow", teacher: "Maya", level: "Beginner", color: "lavender" },
+  { id: 10, day: "Friday", time: "5:00 pm", className: "Mat Pilates", teacher: "Jordan", level: "Intermediate", color: "clay" },
+  { id: 11, day: "Saturday", time: "9:30 am", className: "Hatha Yoga", teacher: "Avery", level: "Beginner", color: "sand" },
+  { id: 12, day: "Saturday", time: "11:00 am", className: "Slow Flow", teacher: "Maya", level: "Beginner", color: "lavender" },
+  { id: 13, day: "Sunday", time: "10:00 am", className: "Rise & Flow", teacher: "Maya", level: "Intermediate", color: "sage" },
 ];
