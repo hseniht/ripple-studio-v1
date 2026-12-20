@@ -1,10 +1,18 @@
 import type { ScheduleEntry } from "@/lib/studio-data";
 
+type ScheduleTableEntry = Omit<ScheduleEntry, "id" | "level" | "color"> & {
+  id: string | number;
+  level: string;
+  color: string | null;
+};
+
+const styledColors = ["clay", "lavender", "sand"];
+
 export default function ScheduleTable({
   entries,
   compact = false,
 }: {
-  entries: ScheduleEntry[];
+  entries: ScheduleTableEntry[];
   compact?: boolean;
 }) {
   return (
@@ -18,7 +26,16 @@ export default function ScheduleTable({
             <tr key={entry.id}>
               <th scope="row">{entry.day}</th>
               <td className="schedule-time">{entry.time}</td>
-              <td><span className={`schedule-class-dot ${entry.color}`} /><strong>{entry.className}</strong></td>
+              <td>
+                <span
+                  className={`schedule-class-dot${
+                    entry.color && styledColors.includes(entry.color)
+                      ? ` ${entry.color}`
+                      : ""
+                  }`}
+                />
+                <strong>{entry.className}</strong>
+              </td>
               <td>{entry.teacher}</td>
               <td><span className="schedule-level">{entry.level}</span></td>
             </tr>
