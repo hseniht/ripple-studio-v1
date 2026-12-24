@@ -1,10 +1,13 @@
 import Link from "next/link";
-import type { StudioClass } from "@/lib/studio-data";
 
-type ClassCardItem = Omit<StudioClass, "id" | "art" | "level"> & {
+type ClassCardItem = {
   id: string | number;
-  art: string | null;
+  name: string;
+  duration: number;
+  description: string;
+  category: string;
   level: string;
+  art: string | null;
 };
 
 export default function ClassCard({

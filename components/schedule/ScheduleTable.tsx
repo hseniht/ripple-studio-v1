@@ -1,7 +1,9 @@
-import type { ScheduleEntry } from "@/lib/studio-data";
-
-type ScheduleTableEntry = Omit<ScheduleEntry, "id" | "level" | "color"> & {
+type ScheduleTableEntry = {
   id: string | number;
+  day: string;
+  time: string;
+  className: string;
+  teacher: string;
   level: string;
   color: string | null;
 };

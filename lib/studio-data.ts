@@ -1,38 +1,4 @@
-export type ClassLevel = "Beginner" | "Intermediate" | "Advanced";
-
-export type StudioClass = {
-  id: number;
-  name: string;
-  duration: number;
-  description: string;
-  category: string;
-  level: ClassLevel;
-  art: string;
-};
-
-export type PricingPlan = {
-  id: number;
-  name: string;
-  description: string;
-  price: string;
-  period: string;
-  classCount: string;
-  features: string[];
-  cta: string;
-  featured?: boolean;
-};
-
-export type ScheduleEntry = {
-  id: number;
-  day: string;
-  time: string;
-  className: string;
-  teacher: string;
-  level: ClassLevel;
-  color: string;
-};
-
-export const classes: StudioClass[] = [
+export const classes = [
   {
     id: 1,
     name: "Slow Flow",
@@ -71,41 +37,7 @@ export const classes: StudioClass[] = [
   },
 ];
 
-export const pricingPlans: PricingPlan[] = [
-  {
-    id: 1,
-    name: "A first ripple",
-    description: "Your first little taste of the studio.",
-    price: "29",
-    period: " / 3 classes",
-    classCount: "A 14-day welcome pass",
-    features: ["Try any class on the schedule", "A little time to find your flow", "No experience needed"],
-    cta: "Start with three",
-  },
-  {
-    id: 2,
-    name: "The steady flow",
-    description: "A rhythm you can come back to.",
-    price: "89",
-    period: " / month",
-    classCount: "8 classes each month",
-    features: ["Any regular studio class", "One class can roll over", "Bring a friend once a month"],
-    cta: "Find your rhythm",
-    featured: true,
-  },
-  {
-    id: 3,
-    name: "The open current",
-    description: "For when you want to move a little more.",
-    price: "149",
-    period: " / month",
-    classCount: "Unlimited monthly classes",
-    features: ["Join as many classes as you like", "Priority workshop booking", "Bring a friend once a month"],
-    cta: "Go with the flow",
-  },
-];
-
-export const weeklySchedule: ScheduleEntry[] = [
+export const weeklySchedule = [
   { id: 1, day: "Monday", time: "7:30 am", className: "Rise & Flow", teacher: "Maya", level: "Intermediate", color: "sage" },
   { id: 2, day: "Monday", time: "6:00 pm", className: "Mat Pilates", teacher: "Jordan", level: "Intermediate", color: "clay" },
   { id: 3, day: "Tuesday", time: "9:00 am", className: "Slow Flow", teacher: "Maya", level: "Beginner", color: "lavender" },
