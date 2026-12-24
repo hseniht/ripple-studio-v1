@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PageIntro from "@/components/layout/PageIntro";
+import { getInstructors } from "@/lib/services/instructors.service";
 
 const values = [
   {
@@ -19,7 +20,32 @@ const values = [
   },
 ];
 
-export default function AboutPage() {
+const instructorOrder = new Map(
+  ["Maya", "Jordan", "Avery"].map((name, index) => [name.toLowerCase(), index] as const),
+);
+
+function getInstructorOrder(name: string) {
+  const firstName = name.trim().split(/\s+/)[0]?.toLowerCase() ?? "";
+  return instructorOrder.get(firstName) ?? instructorOrder.size;
+}
+
+function getInstructorInitials(name: string) {
+  return name
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((part) => part.slice(0, 1))
+    .join("")
+    .toUpperCase();
+}
+
+export const instant = false;
+
+export default async function AboutPage() {
+  const instructors = (await getInstructors()).sort(
+    (left, right) => getInstructorOrder(left.name) - getInstructorOrder(right.name),
+  );
+
   return (
     <>
       <PageIntro
@@ -66,14 +92,20 @@ export default function AboutPage() {
           <h2>Meet you on <em>the mat.</em></h2>
           <p>Our teachers are here to make the room feel a little more like yours.</p>
         </div>
-        <div className="teacher-card">
-          <div className="teacher-avatar teacher-avatar-one" aria-hidden="true">M</div>
-          <div><h3>Maya Chen</h3><p>Yoga · Breathwork</p></div>
-        </div>
-        <div className="teacher-card">
-          <div className="teacher-avatar teacher-avatar-two" aria-hidden="true">J</div>
-          <div><h3>Jordan Ellis</h3><p>Pilates · Strength</p></div>
-        </div>
+        {instructors.map((instructor, index) => (
+          <div className="teacher-card" key={instructor.id}>
+            <div
+              className={`teacher-avatar teacher-avatar-${index % 2 === 0 ? "one" : "two"}`}
+              aria-hidden="true"
+            >
+              {getInstructorInitials(instructor.name)}
+            </div>
+            <div>
+              <h3>{instructor.name}</h3>
+              <p>{instructor.bio?.trim() || "Instructor"}</p>
+            </div>
+          </div>
+        ))}
       </section>
     </>
   );
