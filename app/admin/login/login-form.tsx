@@ -11,7 +11,8 @@ async function submitLogin(
 ): Promise<LoginState> {
   return adminLogin(formData);
 }
-
+//  This is the Client Component form. It submits to app/admin/login/actions.ts,
+//  which performs server-side password authentication and checks the authenticated user’s profiles.role
 export default function LoginForm() {
   const [state, formAction, isPending] = useActionState(submitLogin, null);
 
