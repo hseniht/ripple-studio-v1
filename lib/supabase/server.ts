@@ -1,3 +1,5 @@
+import "server-only";
+
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import type { Database } from "../types/database.types";
@@ -22,8 +24,21 @@ export async function createClient() {
         return cookieStore.getAll();
       },
       setAll(cookiesToSet) {
-        for (const { name, value, options } of cookiesToSet) {
-          cookieStore.set(name, value, options);
+        try {
+          for (const { name, value, options } of cookiesToSet) {
+            cookieStore.set(name, value, options);
+          }
+        } catch (error) {
+          if (
+            error instanceof Error &&
+            error.message.startsWith(
+              "Cookies can only be modified in a Server Action or Route Handler."
+            )
+          ) {
+            return;
+          }
+
+          throw error;
         }
       },
     },
