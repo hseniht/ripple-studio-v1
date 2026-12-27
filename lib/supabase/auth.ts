@@ -58,6 +58,46 @@ export const requireUser = cache(async (): Promise<User> => {
   return data.user;
 });
 
+
+// This function is used to handle login attempts safely without creating an infinite redirect loop if the user is not logged in.
+export const getOptionalUserRole = cache(
+  async (): Promise<{ user: User; role: AppRole | null } | null> => {
+    const supabase = await getSupabase();
+    const { data, error } = await supabase.auth.getUser();
+
+    if (error) {
+      if (isInvalidSessionError(error)) {
+        return null;
+      }
+
+      throw new Error("Failed to verify the authenticated user", {
+        cause: error,
+      });
+    }
+
+    if (!data.user) {
+      return null;
+    }
+
+    const { data: profile, error: profileError } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", data.user.id)
+      .maybeSingle();
+
+    if (profileError) {
+      throw new Error("Failed to load the authenticated user's profile role", {
+        cause: profileError,
+      });
+    }
+
+    return {
+      user: data.user,
+      role: profile && isAppRole(profile.role) ? profile.role : null,
+    };
+  },
+);
+
 // This function retrieves the authenticated user's profile role from the database.
 const getProfileRole = cache(async (userId: string): Promise<AppRole> => {
   const supabase = await getSupabase();
