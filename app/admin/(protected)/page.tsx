@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { getClasses } from "@/lib/services/classes.service";
 import { getUpcomingClassSessions } from "@/lib/services/class-sessions.service";
 import { getInstructors } from "@/lib/services/instructors.service";
@@ -19,7 +21,25 @@ const malaysiaTimeFormatter = new Intl.DateTimeFormat("en-MY", {
   hour12: true,
 });
 
-export default async function AdminDashboardPage() {
+export default function AdminDashboardPage() {
+  return (
+    <section className="admin-dashboard" aria-labelledby="admin-dashboard-title">
+      <header className="admin-dashboard-header">
+        <p className="eyebrow">Studio team</p>
+        <h1 id="admin-dashboard-title">
+          A little overview, <em>all in one place.</em>
+        </h1>
+      </header>
+      <Suspense fallback={<DashboardLoading />}>
+        <DashboardData />
+      </Suspense>
+    </section>
+  );
+}
+
+async function DashboardData() {
+  await connection();
+
   const [
     classes,
     instructors,
@@ -42,14 +62,7 @@ export default async function AdminDashboardPage() {
   ];
 
   return (
-    <section className="admin-dashboard" aria-labelledby="admin-dashboard-title">
-      <header className="admin-dashboard-header">
-        <p className="eyebrow">Studio team</p>
-        <h1 id="admin-dashboard-title">
-          A little overview, <em>all in one place.</em>
-        </h1>
-      </header>
-
+    <>
       <div className="admin-dashboard-metrics" aria-label="Studio totals">
         {metrics.map((metric) => (
           <article className="admin-metric-card" key={metric.label}>
@@ -114,6 +127,45 @@ export default async function AdminDashboardPage() {
           </div>
         )}
       </section>
-    </section>
+    </>
+  );
+}
+
+function DashboardLoading() {
+  const metricLabels = [
+    "Active classes",
+    "Active instructors",
+    "Active pricing packages",
+    "Weekly schedule entries",
+  ];
+
+  return (
+    <>
+      <div className="admin-dashboard-metrics" aria-hidden="true">
+        {metricLabels.map((label) => (
+          <article className="admin-metric-card" key={label}>
+            <p>{label}</p>
+            <strong>…</strong>
+          </article>
+        ))}
+      </div>
+
+      <section
+        className="admin-upcoming"
+        aria-labelledby="admin-upcoming-title"
+        aria-busy="true"
+      >
+        <div className="admin-upcoming-heading">
+          <p className="eyebrow">Coming up</p>
+          <h2 id="admin-upcoming-title">Next scheduled sessions</h2>
+        </div>
+        <div className="admin-empty-state" role="status">
+          <span className="note-sparkle" aria-hidden="true">
+            ✳
+          </span>
+          <p>Loading upcoming sessions…</p>
+        </div>
+      </section>
+    </>
   );
 }

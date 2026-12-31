@@ -1,4 +1,5 @@
 import { Suspense, type ReactNode } from "react";
+import { connection } from "next/server";
 import { requireRole } from "@/lib/supabase/auth";
 import Link from "next/link";
 import { adminLogout } from "./actions";
@@ -20,6 +21,7 @@ async function AdminAuthorizationGate({
 }: {
   children: ReactNode;
 }) {
+  await connection();
   await requireRole(["admin"]);
   return (
     <>
