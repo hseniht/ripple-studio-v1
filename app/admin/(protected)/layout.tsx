@@ -1,5 +1,7 @@
 import { Suspense, type ReactNode } from "react";
 import { requireRole } from "@/lib/supabase/auth";
+import Link from "next/link";
+import { adminLogout } from "./actions";
 
 export default function ProtectedAdminLayout({
   children,
@@ -19,7 +21,24 @@ async function AdminAuthorizationGate({
   children: ReactNode;
 }) {
   await requireRole(["admin"]);
-  return children;
+  return (
+    <>
+      <header className="admin-header">
+        <div className="admin-header-inner">
+          <span className="admin-header-brand">RIPPLE STUDIO</span>
+          <nav className="admin-header-nav" aria-label="Admin navigation">
+            <Link href="/admin">Dashboard</Link>
+            <form action={adminLogout}>
+              <button className="admin-header-logout" type="submit">
+                Log out
+              </button>
+            </form>
+          </nav>
+        </div>
+      </header>
+      {children}
+    </>
+  );
 }
 
 function AdminLoading() {
