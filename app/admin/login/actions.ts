@@ -6,8 +6,7 @@ import { createClient } from "../../../lib/supabase/server";
 
 type AdminLoginResult = { error: string } | { success: true };
 
-const INVALID_CREDENTIALS = "Invalid email or password.";
-const ACCESS_DENIED = "This account does not have access to the admin area.";
+const GENERIC_LOGIN_ERROR = "Unable to sign in. Check your credentials and try again.";
 const TEMPORARY_ERROR = "Unable to sign in right now. Please try again.";
 
 function isInvalidCredentials(error: unknown): boolean {
@@ -39,7 +38,7 @@ async function authenticateAdmin(
     if (signInError) {
       return {
         error: isInvalidCredentials(signInError)
-          ? INVALID_CREDENTIALS
+          ? GENERIC_LOGIN_ERROR
           : TEMPORARY_ERROR,
       };
     }
@@ -66,7 +65,7 @@ async function authenticateAdmin(
 
     if (profile?.role !== "admin") {
       await clearSession(supabase);
-      return { error: ACCESS_DENIED };
+      return { error: GENERIC_LOGIN_ERROR };
     }
 
     return { success: true };

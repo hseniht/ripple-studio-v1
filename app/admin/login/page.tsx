@@ -25,13 +25,7 @@ async function LoginSessionGate() {
 
   return (
     <LoginPageShell>
-      {session ? (
-        <p className="admin-form-error" role="alert">
-          This account does not have access to the admin area.
-        </p>
-      ) : (
-        <LoginForm />
-      )}
+      <LoginForm />
     </LoginPageShell>
   );
 }
